@@ -3,8 +3,8 @@
    network first, but if it hasn't answered in 1.6s the saved copy is shown
    (and quietly refreshed). Photos and icons: the saved copy. A new upload
    changes the version below, which clears the old copies. */
-var V="vc-7ded798d79";
-var CORE=["./","services","fleet","coverage","favicon.svg","apple-touch-icon.png","manifest.webmanifest"];
+var V="vc-ece90e5d8c";
+var CORE=["./","services","fleet","coverage","favicon.svg?v=2","apple-touch-icon.png","manifest.webmanifest"];
 self.addEventListener("install",function(e){e.waitUntil(caches.open(V).then(function(c){return Promise.all(CORE.map(function(u){return c.add(u).catch(function(){})}))}).then(function(){return self.skipWaiting()}))});
 self.addEventListener("activate",function(e){e.waitUntil(caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k!==V}).map(function(k){return caches.delete(k)}))}).then(function(){return self.clients.claim()}))});
 function page(req){return caches.open(V).then(function(c){
